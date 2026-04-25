@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane fx:controller="com.auction.client.controller.signUp" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="776.0" prefWidth="1123.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <ImageView fitHeight="44.0" fitWidth="51.0" layoutX="14.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true" AnchorPane.leftAnchor="6.0" AnchorPane.topAnchor="6.0" />
+        <Hyperlink layoutX="1061.0" layoutY="25.0" onAction="#handleSignUp" text="Sign in" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="25.0" />
+        <Label layoutX="927.0" layoutY="28.0" text="Already have account?" AnchorPane.rightAnchor="62.0" AnchorPane.topAnchor="28.0" />
+        <HBox alignment="CENTER" layoutX="80.0" layoutY="90.0" prefHeight="565.0" prefWidth="981.0" spacing="100.0">
+            <children>
+                <ImageView fitHeight="621.0" fitWidth="437.0" pickOnBounds="true" preserveRatio="true" />
+                <VBox alignment="CENTER" prefHeight="621.0" prefWidth="455.0" spacing="20.0">
+                    <children>
+                        <Label text="Create an account">
+                            <font>
+                                <Font name="System Bold" size="24.0" />
+                            </font>
+                        </Label>
+                        <HBox alignment="CENTER" prefHeight="40.0" prefWidth="257.0">
+                            <children>
+                                <ToggleButton minHeight="104.0" mnemonicParsing="false" prefHeight="104.0" prefWidth="104.0" text="Bidder" />
+                                <ToggleButton minHeight="104.0" mnemonicParsing="false" prefHeight="104.0" prefWidth="104.0" text="Admin" />
+                                <ToggleButton minHeight="104.0" mnemonicParsing="false" prefHeight="104.0" prefWidth="104.0" text="User" textFill="#665f2d" />
+                            </children>
+                        </HBox>
+                        <HBox maxWidth="1.7976931348623157E308" prefHeight="31.0" prefWidth="257.0" spacing="10.0">
+                            <children>
+                                <TextField fx:id="firstNameField" promptText="First name" />
+                                <TextField fx:id="lastNameField" prefHeight="26.0" prefWidth="282.0" promptText="Last name" />
+                            </children>
+                        </HBox>
+                        <HBox prefHeight="30.0" prefWidth="444.0" spacing="15.0">
+                            <children>
+                                <TextField fx:id="dayField" promptText="Day" />
+                                <TextField fx:id="monthField" promptText="Month" />
+                                <TextField fx:id="yearField" promptText="Year" />
+                            </children>
+                        </HBox>
+                        <TextField fx:id="mobileField" promptText="Mobile number" />
+                        <TextField fx:id="emailField" promptText="Email" />
+                        <PasswordField fx:id="passwordField" promptText="Password" />
+                        <TextFlow prefHeight="24.0" prefWidth="257.0">
+                            <children>
+                                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="By selecting Create personal account, you agree to our" wrappingWidth="312.5234375" />
+                                <Hyperlink text=" User Agreement" />
+                                <Text strokeType="OUTSIDE" strokeWidth="0.0" text=" and acknowledge reading our" wrappingWidth="441.25390625" />
+                                <Hyperlink text="User Privacy Notice." />
+                            </children>
+                        </TextFlow>
+                        <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleRegister" text="Create personal account" />
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </children>
+</AnchorPane>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="582.0" prefWidth="1030.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.auction.client.controller.Login">
+  <children>
+    <HBox prefHeight="100.0" prefWidth="200.0">
+      <children>
+        <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" />
+        <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+        <Hyperlink text="Tell us what you think" />
+      </children>
+    </HBox>
+    <VBox alignment="CENTER" maxWidth="400.0" prefHeight="175.0" prefWidth="637.0" spacing="20.0" VBox.vgrow="ALWAYS">
+      <children>
+        <Label alignment="TOP_CENTER" text="Sign in to your account" />
+        <HBox prefHeight="100.0" prefWidth="200.0">
+          <children>
+            <Label text="New to eBay?" />
+            <Button mnemonicParsing="false" onAction="#handleCreateAccount" text="Create account" />
+          </children>
+        </HBox>
+        <TextField fx:id="usernameField" promptText="Email or username" />
+            <PasswordField fx:id="passwordField" promptText="Password" />
+        <Button mnemonicParsing="false" onAction="#handleLogin" prefHeight="25.0" prefWidth="78.0" text="Continue" />
+        <Button maxWidth="300.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="300.0" text="Google" />
+        <Button maxWidth="300.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="300.0" text="Facebook" />
+        <Button maxWidth="300.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="300.0" text="Apple" />
+        <CheckBox mnemonicParsing="false" text="Stay signed in" />
+      </children>
+      <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+      </padding>
+    </VBox>
+    <HBox alignment="CENTER" prefHeight="106.0" prefWidth="1030.0">
+      <children>
+        <Label text="Copyright © 1995-2026 eBay Inc. All Rights Reserved" />
+        <Hyperlink text=" Accessibility, User Agreement, Privacy, Consumer Health Data, Payments Terms of Use, Cookies, CA Privacy Notice, Your Privacy Choices and AdChoice " />
+      </children>
+      <padding>
+        <Insets top="40.0" />
+      </padding>
+    </HBox>
+  </children>
+</VBox>
