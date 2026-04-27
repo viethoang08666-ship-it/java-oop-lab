@@ -8,7 +8,8 @@ public class DatabaseConnection {
     private static Connection connection;
 
     // Đổi mật khẩu "123456" thành mật khẩu MySQL trên máy của bạn
-    private static final String URL = "jdbc:mysql://localhost:3306/auction_system_db";
+    private static final // Thay ten_database_cua_ban bằng online_auction_db
+            String url = "jdbc:mysql://localhost:3306/online_auction_db?useSSL=false&serverTimezone=UTC";
     private static final String USER = "root";
     private static final String PASSWORD = "Phvviet4507@";
 
@@ -19,7 +20,7 @@ public class DatabaseConnection {
                 // Tải driver MySQL
                 Class.forName("com.mysql.cj.jdbc.Driver");
                 // Tạo kết nối
-                connection = DriverManager.getConnection(URL, USER, PASSWORD);
+                connection = DriverManager.getConnection(url, USER, PASSWORD);
                 System.out.println("Kết nối MySQL thành công!");
             } catch (ClassNotFoundException | SQLException e) {
                 e.printStackTrace();

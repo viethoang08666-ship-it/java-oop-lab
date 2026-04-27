@@ -11,7 +11,7 @@ public class UserDAOImpl implements Userdao {
     @Override
     public boolean addUser(User user) {
         // Lệnh SQL để thêm dữ liệu vào bảng users
-        String sql = "INSERT INTO users (username, password, full_name, role) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO users (username, password,gmail, role) VALUES (?, ?, ?, ?)";
 
         // Lấy kết nối từ Singleton đã tạo ở Bước 1
         try (Connection conn = DatabaseConnection.getConnection();
@@ -20,7 +20,7 @@ public class UserDAOImpl implements Userdao {
             // Gán giá trị vào các dấu hỏi chấm (?)
             pstmt.setString(1, user.getUsername());
             pstmt.setString(2, user.getPassword());
-            pstmt.setString(3, user.getFullname());
+            pstmt.setString(3, user.getGmail());
             pstmt.setString(4, user.getRole());
 
             // Thực thi lệnh cập nhật database
@@ -47,10 +47,8 @@ public class UserDAOImpl implements Userdao {
                 // Khởi tạo đối tượng User và nhét dữ liệu từ DB vào
                 // (Giả sử bạn đã có class User)
                 User user = new User(); // Hoặc gọi class con Bidder/Seller
-                user.setId(rs.getInt("id"));
                 user.setUsername(rs.getString("username"));
                 user.setPassword(rs.getString("password"));
-                user.setFullname(rs.getString("full_name"));
                 user.setRole(rs.getString("role"));
                 return user;
             }

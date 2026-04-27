@@ -1,4 +1,5 @@
-package com.auction.client.controller;
+package com.auction.client.controller;import java.net.Socket;
+import java.io.DataOutputStream;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -21,7 +22,20 @@ public class signUp {
     @FXML private TextField yearField;
     @FXML private TextField mobileField;
     @FXML private TextField emailField;
-    @FXML private PasswordField passwordField; // Dùng PasswordField để mật khẩu bị ẩn đi khi gõ
+    private String selectedRole = "BIDDER"; // Mặc định là Bidder
+    @FXML private PasswordField passwordField;// Dùng PasswordField để mật khẩu bị ẩn đi khi gõ
+    @FXML
+    private void chooseBidder() {
+        selectedRole = "BIDDER";
+        System.out.println("Đã chọn vai trò: Bidder");
+        // Bạn có thể thêm code đổi màu nút ở đây để người dùng biết mình đã chọn
+    }
+
+    @FXML
+    private void chooseAdmin() {
+        selectedRole = "ADMIN";
+        System.out.println("Đã chọn vai trò: Admin");
+    }
 
     @FXML
     public void handleSignUp(ActionEvent event) {
@@ -44,43 +58,56 @@ public class signUp {
     // Gắn với nút qua thuộc tính onAction="#handleRegister" trong FXML
     @FXML
     public void handleRegister(ActionEvent event) {
-        // 1. Thu thập dữ liệu từ tất cả các ô nhập trên giao diện
+        // 1. Thu thập dữ liệu
         String firstName = firstNameField.getText();
         String lastName = lastNameField.getText();
         String email = emailField.getText();
         String password = passwordField.getText();
+        String role = selectedRole;
 
-        // 2. Validate (Kiểm tra) dữ liệu đầu vào cơ bản: Không được để trống
-        // Hàm trim() xóa dấu cách thừa hai đầu
-        if (firstName == null || firstName.trim().isEmpty() ||
-            lastName == null || lastName.trim().isEmpty() ||
-            email == null || email.trim().isEmpty() ||
-            password == null || password.trim().isEmpty()) {
-            
-            // Nếu phát hiện có ô bị trống, báo lỗi và dừng chạy tiếp (return)
-            showAlert(AlertType.ERROR, "Lỗi đăng ký", "Vui lòng nhập đầy đủ thông tin bắt buộc (Tên, Họ, Email, Mật khẩu)!");
+
+        // 2. Kiểm tra trống (Validate)
+        if (email.isEmpty() || password.isEmpty() || firstName.isEmpty()) {
+            showAlert(AlertType.ERROR, "Lỗi", "Vui lòng nhập đầy đủ Email, Mật khẩu và Tên!");
             return;
         }
 
-        // 3. Kiểm tra định dạng email bằng Biểu thức chính quy (Regex)
-        // Dấu hiệu nhận biết: Phải có ký tự, chữ số, có chữ @ và tên miền phía sau
-        if (!email.matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
-            showAlert(AlertType.ERROR, "Lỗi định dạng", "Email không hợp lệ!");
-            return;
-        }
+        // 3. Gửi dữ liệu sang Server
+        try {
+            // Kết nối tới Server (Đảm bảo Port 8080 khớp với AuctionServer)
+            Socket socket = new Socket("localhost", 8080);
+            DataOutputStream dos = new DataOutputStream(socket.getOutputStream());
+            java.io.DataInputStream dis = new java.io.DataInputStream(socket.getInputStream());
 
-        // 4. Kiểm tra độ dài mật khẩu để đảm bảo bảo mật cơ bản (ví dụ: tối thiểu 6 ký tự)
-        if (password.length() < 6) {
-            showAlert(AlertType.ERROR, "Lỗi mật khẩu", "Mật khẩu phải có ít nhất 6 ký tự!");
-            return;
-        }
+        /* CỰC KỲ QUAN TRỌNG:
+           Server (ClientHandler) đang đợi: REGISTER | username | password | gmail
+           Vì bảng User tối giản của mình dùng email làm username luôn, nên ta gửi:
+        */
+            String username = email; // Lấy email làm tên đăng nhập luôn cho tiện
+            String message = "REGISTER|" + username + "|" + password + "|" + email + "|"+role;
 
-        // 5. Nếu mọi thứ hợp lệ (qua hết các bước kiểm tra trên)
-        // Hiện thông báo thành công. (MOCK LOGIC)
-        showAlert(AlertType.INFORMATION, "Thành công", "Đăng ký thành công tài khoản: " + email);
-        
-        // TODO: Đoạn này sau này sẽ gọi Server để insert thông tin vào Database thay vì chỉ thông báo suông
-        // TODO: Có thể chuyển người dùng về trang đăng nhập (loginView) hoặc tự động đăng nhập sau khi tạo tài khoản
+            // Bắn sang Server
+            dos.writeUTF(message);
+            dos.flush();
+            System.out.println("-> Đã gửi sang Server: " + message);
+
+            // 4. Đợi xem Server trả lời thế nào (Thành công hay Trùng email)
+            String response = dis.readUTF();
+
+            if (response.equals("REGISTER_SUCCESS")) {
+                showAlert(AlertType.INFORMATION, "Thành công", "Dữ liệu đã được lưu vào Database!");
+                // (Tùy chọn) Chuyển về màn hình Login sau khi đăng ký xong
+                handleSignUp(event);
+            } else {
+                showAlert(AlertType.ERROR, "Thất bại", "Server báo lỗi: " + response);
+            }
+
+            socket.close(); // Xong việc thì đóng máy
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            showAlert(AlertType.ERROR, "Lỗi kết nối", "Không thể kết nối tới Server tại cổng 8080!");
+        }
     }
 
     // Hàm tiện ích: Tái sử dụng để hiển thị các pop-up thông báo (Alert) trên màn hình

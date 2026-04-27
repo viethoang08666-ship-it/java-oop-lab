@@ -5,7 +5,6 @@ public class User extends BaseEntity {
      private int id;
      private String password;
      private String phone;
-     private String fullname;
      private LocalDate dateOfBirth;
      private String role;// "SELLER" hoặc "BIDDER"
      private String gmail;
@@ -21,7 +20,6 @@ public class User extends BaseEntity {
     public User(){}
     public LocalDate getDateOfBirth() { return dateOfBirth; }
     public String getPassword() { return password; }
-    public String getFullname() { return fullname; }
     public int getId() {return id;}
     public String getPhone() { return phone; }
     public String getRole() { return role; }
@@ -29,9 +27,7 @@ public class User extends BaseEntity {
     public String getGmail() { return gmail; }
     public void setGmail(String gmail) { this.gmail = gmail; }
     public void setDateOfBirth(LocalDate dateOfBirth) { this.dateOfBirth = dateOfBirth; }
-    public void setPassword(String password) { this.password = password; }
-
-    public void setFullname(String fullname) {this.fullname=fullname;}
+    public void setPassword(String password) { this.password = password;}
 
     public void setId(int id) {this.id = id;}
 
